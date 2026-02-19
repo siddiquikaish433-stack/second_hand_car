@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cars - Find Your Dream Vehicle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        /* Cars Grid */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .car-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .car-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .car-info {
+            padding: 1.5rem;
+        }
+        
+        .car-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .car-specs span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .car-specs i {
+            margin-right: 5px;
+            color: var(--accent);
+        }
+        
+        .car-price {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .car-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .car-actions .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Two Sections Layout */
+        .two-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .info-section {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .info-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-section h2 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .info-section p {
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .features {
+            list-style: none;
+        }
+        
+        .features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light);
+            padding: 5rem 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Form Section (NEW) */
+        .contact-form-section {
+            background-color: var(--light);
+            padding: 5rem 0;
+        }
+
+        .contact-form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fcfcfc;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background-color: #fff;
+        }
+
+        .contact-form-container .btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: none;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form-container .btn:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* AI Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            background-color: #c0392b;
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chatbot-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chatbot-header h3 i {
+            margin-right: 10px;
+        }
+        
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--accent);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background-color: #f1f1f1;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .quick-question {
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .quick-question:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .two-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+            }
+
+            .contact-form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    PremiumCars
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#cars">Cars</a></li>
+                        <li><a href="#new-cars">New Cars</a></li>
+                        <li><a href="#used-cars">Used Cars</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Dream Car Today</h1>
+                <p>Discover the perfect vehicle from our extensive collection of new and used cars at unbeatable prices.</p>
+                <a href="#cars" class="btn">Browse Cars</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="section" id="cars">
+        <div class="container">
+            <h2 class="section-title">Featured Vehicles</h2>
+            <div class="cars-grid">
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                        <div class="car-badge">New</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Toyota Camry 2023</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cogs"></i> Automatic</span>
+                            <span><i class="fas fa-user-friends"></i> 5 Seats</span>
+                        </div>
+                        <p>Luxury sedan with advanced safety features and premium interior.</p>
+                        <div class="car-price">&#8377;28,500</div>
+                        <div class="car-actions">
+                            <a href="#" class="btn">View Details</a>
+                            <a href="#" class="btn btn-outline">Test Drive</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                        <div class="car-badge">Used</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Honda CR-V 2021</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-gas-pump"></i> Hybrid</span>
+                            <span><i class="fas fa-cogs"></i> CVT</span>
+                            <span><i class="fas fa-user-friends"></i> 5 Seats</span>
+                        </div>
+                        <p>Reliable SUV with excellent fuel economy and spacious interior.</p>
+                        <div class="car-price">&#8377;24,900</div>
+                        <div class="car-actions">
+                            <a href="#" class="btn">View Details</a>
+                            <a href="#" class="btn btn-outline">Test Drive</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="car-card">
+                    <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                        <div class="car-badge">New</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Ford Mustang GT</h3>
+                        <div class="car-specs">
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cogs"></i> Manual</span>
+                            <span><i class="fas fa-user-friends"></i> 4 Seats</span>
+                        </div>
+                        <p>Powerful muscle car with iconic design and exhilarating performance.</p>
+                        <div class="car-price"> &#8377;42,300</div>
+                        <div class="car-actions">
+                            <a href="#" class="btn">View Details</a>
+                            <a href="#" class="btn btn-outline">Test Drive</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Sections -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="two-sections">
+                <div class="info-section" id="new-cars">
+                    <h2><i class="fas fa-car-side"></i> New Cars</h2>
+                    <p>Explore our extensive collection of brand new vehicles from all major manufacturers. We offer the latest models with cutting-edge technology and safety features.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check-circle"></i> Latest models with warranty</li>
+                        <li><i class="fas fa-check-circle"></i> Custom financing options</li>
+                        <li><i class="fas fa-check-circle"></i> Free test drives</li>
+                        <li><i class="fas fa-check-circle"></i> Trade-in options available</li>
+                    </ul>
+                    <a href="#" class="btn">Browse New Cars</a>
+                </div>
+                <div class="info-section" id="used-cars">
+                    <h2><i class="fas fa-car"></i> Used Cars</h2>
+                    <p>Find quality pre-owned vehicles that have been thoroughly inspected and certified. Our used cars come with warranty options and competitive pricing.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check-circle"></i> Certified pre-owned vehicles</li>
+                        <li><i class="fas fa-check-circle"></i> Comprehensive vehicle history reports</li>
+                        <li><i class="fas fa-check-circle"></i> Financing for all credit types</li>
+                        <li><i class="fas fa-check-circle"></i> 7-day return policy</li>
+                    </ul>
+                    <a href="#" class="btn">Browse Used Cars</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I found my dream car at PremiumCars. The process was smooth, and the staff was incredibly helpful. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <h4>John Smith</h4>
+                            <p>Toyota Camry Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The used car I purchased was in excellent condition, just as described. The warranty gave me peace of mind. Great service!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Maria Johnson</h4>
+                            <p>Honda CR-V Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Financing was quick and easy. I drove away in my new Ford Mustang the same day. Thank you PremiumCars!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RD</div>
+                        <div class="author-info">
+                            <h4>Robert Davis</h4>
+                            <p>Ford Mustang Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEW CONTACT FORM SECTION ===== -->
+    <section class="contact-form-section">
+        <div class="container">
+            <h2 class="section-title">Book your Test Ride for Free</h2>
+            <div class="contact-form-container">
+                <form id="jobForm" class="jobForm" method="post">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Phone Number (optional)">
+                    </div>
+                    <!-- <div class="form-group">
+                        <textarea id="message" name="message" rows="5" placeholder="Your Message / Question" required></textarea>
+                    </div> -->
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About PremiumCars</h3>
+                    <p>We are a leading car dealership with over 15 years of experience, helping thousands of customers find their perfect vehicles.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#cars">Featured Cars</a></li>
+                        <li><a href="#new-cars">New Cars</a></li>
+                        <li><a href="#used-cars">Used Cars</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 4th Cross Road, Neeladri Nagar, Electronic City Phase I, Electronic City, Bengaluru, Karnataka 560105 </li>
+                        <li><i class="fas fa-phone"></i> 7003801523</li>
+                        <li><i class="fas fa-envelope"></i> siddiquikaish433@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 7PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PremiumCars. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3><i class="fas fa-robot"></i> Car Assistant</h3>
+                <button class="close-chatbot" id="closeChatbot">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hello! I'm your car assistant. How can I help you today?
+                    <div class="quick-questions">
+                        <button class="quick-question" data-question="What are your business hours?">Business hours</button>
+                        <button class="quick-question" data-question="Do you offer financing?">Financing options</button>
+                        <button class="quick-question" data-question="Can I schedule a test drive?">Test drive</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+const jobForm = document.querySelectorAll(".jobForm");
+// console.log("Hello")/;
+console.log(jobForm);
+jobForm.forEach(form =>{
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        console.log(formData);
+
+        for(let pair of formData.entries()){
+            console.log(pair[0], pair[1]);
+        }
+
+        fetch("sent_mail.php", {
+            method: "POST",
+            body: formData,
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success){
+                alert("Submitted");
+            }
+
+        })
+        .catch(err => console.error("error: ", err));
+    });
+})
+});
+
+</script>
+
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation for car cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.car-card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(card);
+        });
+        
+        // AI Chatbot Functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const quickQuestions = document.querySelectorAll('.quick-question');
+        
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.style.display = 'flex';
+        });
+        
+        closeChatbot.addEventListener('click', () => {
+            chatbotWindow.style.display = 'none';
+        });
+        
+        function sendUserMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+            
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+            
+            setTimeout(() => {
+                const response = generateResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+        
+        sendMessage.addEventListener('click', sendUserMessage);
+        
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendUserMessage();
+            }
+        });
+        
+        quickQuestions.forEach(button => {
+            button.addEventListener('click', () => {
+                const question = button.getAttribute('data-question');
+                addMessage(question, 'user');
+                
+                setTimeout(() => {
+                    const response = generateResponse(question);
+                    addMessage(response, 'bot');
+                }, 1000);
+            });
+        });
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            
+            if (sender === 'bot') {
+                const quickQuestionsDiv = document.createElement('div');
+                quickQuestionsDiv.classList.add('quick-questions');
+                
+                if (text.includes('hours') || text.includes('time')) {
+                    quickQuestionsDiv.innerHTML = `
+                        <button class="quick-question" data-question="What are your business hours?">Business hours</button>
+                        <button class="quick-question" data-question="Are you open on weekends?">Weekend hours</button>
+                    `;
+                } else if (text.includes('financing') || text.includes('payment')) {
+                    quickQuestionsDiv.innerHTML = `
+                        <button class="quick-question" data-question="Do you offer financing?">Financing options</button>
+                        <button class="quick-question" data-question="What are your interest rates?">Interest rates</button>
+                        <button class="quick-question" data-question="Do you accept trade-ins?">Trade-ins</button>
+                    `;
+                } else if (text.includes('test drive') || text.includes('drive')) {
+                    quickQuestionsDiv.innerHTML = `
+                        <button class="quick-question" data-question="Can I schedule a test drive?">Schedule test drive</button>
+                        <button class="quick-question" data-question="What do I need for a test drive?">Test drive requirements</button>
+                    `;
+                } else {
+                    quickQuestionsDiv.innerHTML = `
+                        <button class="quick-question" data-question="What are your business hours?">Business hours</button>
+                        <button class="quick-question" data-question="Do you offer financing?">Financing options</button>
+                        <button class="quick-question" data-question="Can I schedule a test drive?">Test drive</button>
+                    `;
+                }
+                
+                messageDiv.appendChild(quickQuestionsDiv);
+                
+                setTimeout(() => {
+                    document.querySelectorAll('.quick-question').forEach(button => {
+                        button.addEventListener('click', () => {
+                            const question = button.getAttribute('data-question');
+                            addMessage(question, 'user');
+                            
+                            setTimeout(() => {
+                                const response = generateResponse(question);
+                                addMessage(response, 'bot');
+                            }, 1000);
+                        });
+                    });
+                }, 100);
+            }
+            
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        function generateResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            if (message.includes('hour') || message.includes('time') || message.includes('open')) {
+                if (message.includes('weekend')) {
+                    return "We're open on Saturdays from 9AM to 5PM and closed on Sundays.";
+                }
+                return "Our business hours are Monday to Friday from 9AM to 7PM, and Saturdays from 9AM to 5PM. We're closed on Sundays.";
+            }
+            
+            if (message.includes('financing') || message.includes('payment') || message.includes('loan')) {
+                if (message.includes('rate') || message.includes('interest')) {
+                    return "Our interest rates vary based on credit score and loan term, but typically range from 3.5% to 6.9% for qualified buyers. Would you like to speak with our financing department for more specific information?";
+                }
+                return "Yes, we offer a variety of financing options through our partner lenders. We work with all credit types and can help you find a payment plan that fits your budget. Would you like to schedule a consultation with our financing team?";
+            }
+            
+            if (message.includes('test drive') || message.includes('drive')) {
+                if (message.includes('need') || message.includes('require') || message.includes('bring')) {
+                    return "To schedule a test drive, you'll need a valid driver's license and proof of insurance. We recommend calling ahead to schedule an appointment to ensure the vehicle you're interested in is available.";
+                }
+                return "Absolutely! We encourage all potential buyers to test drive any vehicle they're interested in. You can schedule a test drive by calling us at (555) 123-4567 or by visiting our dealership during business hours.";
+            }
+            
+            if (message.includes('trade') || message.includes('trade-in')) {
+                return "Yes, we accept trade-ins! We'll evaluate your current vehicle and provide you with a fair market value that can be applied toward your new purchase. Bring your vehicle by for a free appraisal.";
+            }
+            
+            if (message.includes('inventory') || message.includes('car') || message.includes('vehicle')) {
+                if (message.includes('new')) {
+                    return "We have a wide selection of new vehicles from all major manufacturers. Our current inventory includes sedans, SUVs, trucks, and luxury vehicles. Is there a specific make or model you're interested in?";
+                }
+                if (message.includes('used')) {
+                    return "Our used inventory features quality pre-owned vehicles that have been thoroughly inspected and certified. We offer a variety of makes, models, and price points. What type of vehicle are you looking for?";
+                }
+                return "We have both new and used vehicles in our inventory. Are you looking for something specific? I can help direct you to the right section of our website or connect you with a sales representative.";
+            }
+            
+            if (message.includes('price') || message.includes('cost') || message.includes('expensive')) {
+                return "Our pricing is competitive and varies based on the vehicle's make, model, year, and features. We regularly offer special promotions and financing deals. Is there a specific vehicle you're interested in?";
+            }
+            
+            if (message.includes('location') || message.includes('address') || message.includes('where')) {
+                return "We're located at 123 Auto Street in Car City. We're easily accessible from the highway and have plenty of parking available. Would you like directions?";
+            }
+            
+            if (message.includes('contact') || message.includes('phone') || message.includes('call')) {
+                return "You can reach us by phone at (555) 123-4567 or by email at info@premiumcars.com. Our sales team is available during business hours to answer any questions you may have.";
+            }
+            
+            const defaultResponses = [
+                "I'm here to help with any questions about our vehicles, financing, or services. What would you like to know?",
+                "I specialize in helping customers find their perfect vehicle. How can I assist you today?",
+                "Is there something specific about our cars or services you'd like to know more about?",
+                "I'd be happy to help you with any questions about our inventory, pricing, or dealership services."
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        // Contact form submit handler (simple alert for demo)
+        window.handleFormSubmit = function(event) {
+            event.preventDefault();
+            // Optional: gather form data
+            const name = document.getElementById('name').value;
+            alert(`Thanks for reaching out, ${name}! A representative will contact you soon.`);
+            // Reset form
+            event.target.reset();
+        };
+    </script>
+</body>
+</html>
